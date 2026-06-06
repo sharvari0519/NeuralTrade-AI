@@ -1,0 +1,68 @@
+// ════════════════════════════════════════════════
+// STOCKS DATABASE — NSE / BSE India
+// ════════════════════════════════════════════════
+const STOCKS = [
+  // Technology (NSE)
+  {t:'TCS',       n:'Tata Consultancy Svcs', s:'Technology', p:3842.55, mc:'13.94L Cr', pe:28.4,  beta:0.62, div:'1.84%'},
+  {t:'INFY',      n:'Infosys Ltd.',           s:'Technology', p:1478.30, mc:'6.14L Cr',  pe:22.6,  beta:0.72, div:'2.48%'},
+  {t:'WIPRO',     n:'Wipro Ltd.',             s:'Technology', p:462.85,  mc:'2.41L Cr',  pe:20.1,  beta:0.68, div:'0.22%'},
+  {t:'HCLTECH',   n:'HCL Technologies',       s:'Technology', p:1612.40, mc:'4.37L Cr',  pe:24.8,  beta:0.74, div:'3.72%'},
+  {t:'TECHM',     n:'Tech Mahindra',          s:'Technology', p:1524.60, mc:'1.49L Cr',  pe:28.2,  beta:0.88, div:'1.64%'},
+  {t:'LTIM',      n:'LTIMindtree',            s:'Technology', p:5286.75, mc:'1.57L Cr',  pe:32.4,  beta:0.92, div:'0.94%'},
+  {t:'MPHASIS',   n:'Mphasis Ltd.',           s:'Technology', p:2842.30, mc:'53,824 Cr', pe:34.6,  beta:0.96, div:'1.28%'},
+  {t:'PERSISTENT',n:'Persistent Systems',     s:'Technology', p:5618.40, mc:'86,412 Cr', pe:58.2,  beta:1.08, div:'0.48%'},
+  {t:'COFORGE',   n:'Coforge Ltd.',           s:'Technology', p:7248.90, mc:'44,892 Cr', pe:46.8,  beta:1.12, div:'0.72%'},
+  {t:'KPIT',      n:'KPIT Technologies',      s:'Technology', p:1486.25, mc:'40,218 Cr', pe:52.4,  beta:1.22, div:'0.32%'},
+  // Finance (NSE)
+  {t:'HDFCBANK',  n:'HDFC Bank Ltd.',         s:'Finance',    p:1642.80, mc:'12.48L Cr', pe:18.2,  beta:0.82, div:'1.12%'},
+  {t:'ICICIBANK', n:'ICICI Bank Ltd.',        s:'Finance',    p:1248.35, mc:'8.81L Cr',  pe:17.4,  beta:0.88, div:'0.80%'},
+  {t:'SBIN',      n:'State Bank of India',    s:'Finance',    p:762.45,  mc:'6.80L Cr',  pe:9.8,   beta:1.18, div:'1.96%'},
+  {t:'KOTAKBANK', n:'Kotak Mahindra Bank',    s:'Finance',    p:1842.60, mc:'3.67L Cr',  pe:22.8,  beta:0.72, div:'0.11%'},
+  {t:'AXISBANK',  n:'Axis Bank Ltd.',         s:'Finance',    p:1124.75, mc:'3.46L Cr',  pe:14.6,  beta:1.02, div:'0.09%'},
+  {t:'BAJFINANCE',n:'Bajaj Finance Ltd.',     s:'Finance',    p:6842.40, mc:'4.13L Cr',  pe:28.4,  beta:1.14, div:'0.29%'},
+  {t:'BAJAJFINSV',n:'Bajaj Finserv Ltd.',     s:'Finance',    p:1682.55, mc:'2.68L Cr',  pe:18.6,  beta:1.08, div:'0.06%'},
+  {t:'HDFCLIFE',  n:'HDFC Life Insurance',    s:'Finance',    p:624.30,  mc:'1.34L Cr',  pe:82.4,  beta:0.74, div:'0.48%'},
+  {t:'SBILIFE',   n:'SBI Life Insurance',     s:'Finance',    p:1482.60, mc:'1.48L Cr',  pe:62.8,  beta:0.68, div:'0.00%'},
+  {t:'ICICIGI',   n:'ICICI Lombard GIC',      s:'Finance',    p:1842.75, mc:'91,248 Cr', pe:38.4,  beta:0.62, div:'0.82%'},
+  // Healthcare (NSE)
+  {t:'SUNPHARMA', n:'Sun Pharmaceutical',     s:'Healthcare', p:1742.80, mc:'4.18L Cr',  pe:38.4,  beta:0.52, div:'0.92%'},
+  {t:'DRREDDY',   n:"Dr. Reddy's Labs",       s:'Healthcare', p:6248.35, mc:'1.04L Cr',  pe:22.8,  beta:0.42, div:'0.64%'},
+  {t:'CIPLA',     n:'Cipla Ltd.',             s:'Healthcare', p:1542.60, mc:'1.24L Cr',  pe:28.4,  beta:0.58, div:'0.65%'},
+  {t:'DIVISLAB',  n:"Divi's Laboratories",    s:'Healthcare', p:5618.45, mc:'1.49L Cr',  pe:58.4,  beta:0.44, div:'0.89%'},
+  {t:'APOLLOHOSP',n:'Apollo Hospitals',       s:'Healthcare', p:6842.30, mc:'98,412 Cr', pe:72.8,  beta:0.68, div:'0.29%'},
+  {t:'BIOCON',    n:'Biocon Ltd.',            s:'Healthcare', p:342.85,  mc:'41,248 Cr', pe:48.2,  beta:0.72, div:'0.29%'},
+  {t:'TORNTPHARM',n:'Torrent Pharma',         s:'Healthcare', p:2842.60, mc:'96,012 Cr', pe:42.8,  beta:0.48, div:'1.23%'},
+  // Energy (NSE)
+  {t:'RELIANCE',  n:'Reliance Industries',    s:'Energy',     p:1248.75, mc:'16.88L Cr', pe:24.2,  beta:0.92, div:'0.40%'},
+  {t:'ONGC',      n:'Oil & Natural Gas Corp', s:'Energy',     p:248.60,  mc:'3.12L Cr',  pe:7.2,   beta:1.02, div:'4.62%'},
+  {t:'BPCL',      n:'Bharat Petroleum',       s:'Energy',     p:312.45,  mc:'1.35L Cr',  pe:8.4,   beta:1.18, div:'5.12%'},
+  {t:'IOC',       n:'Indian Oil Corp.',       s:'Energy',     p:142.80,  mc:'2.02L Cr',  pe:6.8,   beta:1.12, div:'6.24%'},
+  {t:'POWERGRID', n:'Power Grid Corp.',       s:'Energy',     p:318.35,  mc:'2.96L Cr',  pe:18.4,  beta:0.52, div:'4.72%'},
+  {t:'NTPC',      n:'NTPC Ltd.',              s:'Energy',     p:362.60,  mc:'3.52L Cr',  pe:14.8,  beta:0.68, div:'2.48%'},
+  {t:'ADANIGREEN',n:'Adani Green Energy',     s:'Energy',     p:1642.80, mc:'2.60L Cr',  pe:128.4, beta:1.48, div:'0.00%'},
+  // Consumer (NSE)
+  {t:'HINDUNILVR',n:'Hindustan Unilever',     s:'Consumer',   p:2348.60, mc:'5.52L Cr',  pe:52.4,  beta:0.38, div:'1.84%'},
+  {t:'ITC',       n:'ITC Ltd.',               s:'Consumer',   p:448.35,  mc:'5.59L Cr',  pe:26.4,  beta:0.52, div:'3.12%'},
+  {t:'NESTLEIND', n:'Nestle India Ltd.',      s:'Consumer',   p:22648.40,mc:'2.18L Cr',  pe:68.4,  beta:0.42, div:'1.12%'},
+  {t:'BRITANNIA', n:'Britannia Industries',   s:'Consumer',   p:4842.75, mc:'1.16L Cr',  pe:48.4,  beta:0.48, div:'1.72%'},
+  {t:'DABUR',     n:'Dabur India Ltd.',       s:'Consumer',   p:548.60,  mc:'97,248 Cr', pe:48.8,  beta:0.44, div:'1.12%'},
+  {t:'MARICO',    n:'Marico Ltd.',            s:'Consumer',   p:612.45,  mc:'79,248 Cr', pe:46.4,  beta:0.48, div:'1.62%'},
+  {t:'GODREJCP',  n:'Godrej Consumer Prod.',  s:'Consumer',   p:1142.80, mc:'1.17L Cr',  pe:52.8,  beta:0.52, div:'0.88%'},
+  {t:'TITAN',     n:'Titan Company Ltd.',     s:'Consumer',   p:3248.35, mc:'2.88L Cr',  pe:82.4,  beta:0.72, div:'0.37%'},
+  // Industrials (NSE)
+  {t:'LT',        n:'Larsen & Toubro',        s:'Industrials',p:3542.60, mc:'4.87L Cr',  pe:28.4,  beta:0.92, div:'0.96%'},
+  {t:'ULTRACEMCO',n:'UltraTech Cement',       s:'Industrials',p:10842.45,mc:'3.13L Cr',  pe:38.4,  beta:0.78, div:'0.37%'},
+  {t:'ADANIENT',  n:'Adani Enterprises',      s:'Industrials',p:2442.80, mc:'2.78L Cr',  pe:58.4,  beta:1.42, div:'0.04%'},
+  {t:'TATAMOTORS',n:'Tata Motors Ltd.',       s:'Industrials',p:748.35,  mc:'2.76L Cr',  pe:8.4,   beta:1.38, div:'0.67%'},
+  {t:'MARUTI',    n:'Maruti Suzuki India',    s:'Industrials',p:11648.60,mc:'3.51L Cr',  pe:24.8,  beta:0.82, div:'0.60%'},
+  {t:'M&M',       n:'Mahindra & Mahindra',    s:'Industrials',p:2842.75, mc:'3.54L Cr',  pe:28.4,  beta:0.96, div:'0.56%'},
+  {t:'BAJAJ-AUTO',n:'Bajaj Auto Ltd.',        s:'Industrials',p:8648.40, mc:'2.43L Cr',  pe:28.2,  beta:0.72, div:'1.62%'},
+  {t:'HEROMOTOCO',n:'Hero MotoCorp',          s:'Industrials',p:3842.55, mc:'76,812 Cr', pe:18.4,  beta:0.68, div:'2.86%'},
+  // Metals & Mining (NSE)
+  {t:'TATASTEEL', n:'Tata Steel Ltd.',        s:'Metals',     p:148.60,  mc:'1.85L Cr',  pe:null,  beta:1.28, div:'2.70%'},
+  {t:'HINDALCO',  n:'Hindalco Industries',    s:'Metals',     p:642.35,  mc:'1.44L Cr',  pe:12.4,  beta:1.22, div:'0.94%'},
+  {t:'JSWSTEEL',  n:'JSW Steel Ltd.',         s:'Metals',     p:842.80,  mc:'2.06L Cr',  pe:14.8,  beta:1.18, div:'1.42%'},
+  {t:'COALINDIA', n:'Coal India Ltd.',        s:'Metals',     p:398.45,  mc:'2.46L Cr',  pe:7.2,   beta:0.88, div:'6.28%'},
+  {t:'VEDL',      n:'Vedanta Ltd.',           s:'Metals',     p:448.60,  mc:'1.66L Cr',  pe:8.4,   beta:1.32, div:'8.42%'},
+  {t:'OFSS',      n:'Oracle Fin. Services',   s:'Technology', p:9842.75, mc:'85,248 Cr', pe:28.4,  beta:0.52, div:'3.48%'},
+];
